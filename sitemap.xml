@@ -2,36 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.shaquillepj.com/</loc>
-    <lastmod>2026-08-10</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.shaquillepj.com/news-analyzer/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.shaquillepj.com/event-management-db/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.shaquillepj.com/nyc-collision-warehouse/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.shaquillepj.com/algorithm-demo/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.shaquillepj.com/algorithm-demo/app/</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.shaquillepj.com/toytrade-dashboard/</loc>
     <lastmod>2026-08-10</lastmod>
     <priority>0.8</priority>
   </url>
@@ -41,8 +16,33 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.shaquillepj.com/event-management-db/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.shaquillepj.com/netflix-dashboard/</loc>
     <lastmod>2026-08-10</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shaquillepj.com/news-analyzer/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shaquillepj.com/nyc-collision-warehouse/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shaquillepj.com/toytrade-dashboard/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shaquillepj.com/algorithm-demo/app/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
