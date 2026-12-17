@@ -1,4 +1,4 @@
-import { newGame, pick, isDone, decodeHint, save, load, STORAGE_KEY, MAX_PICKS } from './game.js';
+import { newGame, pick, isDone, decodeHint, save, load, seededRandom, STORAGE_KEY, MAX_PICKS } from './game.js';
 
 const HINTS_B64 = [
   'U29tZXRoaW5nIHRoYXQgd2F2ZXMgYXQgeW91IGV2ZXJ5IHRpbWUgaXQgcmFpbnMg8J+Ri/CfjKfvuI8=',
@@ -7,9 +7,13 @@ const HINTS_B64 = [
   'SXQnbGwgaG9sZCBhbGwgeW91ciBsaXR0bGUgc2VjcmV0cyAoYW5kIHlvdXIgbGlwIGdsb3NzKSB3aGVuIHlvdSB3ZWFyIHlvdXIgcHJldHR5IGRyZXNzIPCfkos=',
 ];
 
-const OPEN_TO_NOTE_MS = 420; // let the lid pop before the note appears
+const SHUFFLE_SEED = 2026;  // fixed, so a replay in another browser maps boxes to the same gifts
+const OPEN_TO_NOTE_MS = 480; // let the lid and sparkles land before the note appears
+const BIRTHDAY_HOLD_MS = 1100; // time to see the birthday tags before the summary
+const LEAVE_MS = 180;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+const page = document.querySelector('.page');
 const boxes = [...document.querySelectorAll('.box')];
 const dots = [...document.querySelectorAll('.dot')];
 const picksStatus = document.getElementById('picks-status');
@@ -25,7 +29,8 @@ const noteButton = note.querySelector('.note-button');
 function storage() {
   try {
     const s = window.localStorage;
-    s.getItem(STORAGE_KEY);
+    s.setItem(`${STORAGE_KEY}-probe`, '1');
+    s.removeItem(`${STORAGE_KEY}-probe`);
     return s;
   } catch {
     // Private mode / storage blocked: play without persistence.
@@ -41,7 +46,7 @@ if (new URLSearchParams(location.search).has('reset')) {
   history.replaceState(null, '', location.pathname);
 }
 
-let state = load(store) ?? newGame();
+let state = load(store) ?? newGame(seededRandom(SHUFFLE_SEED));
 save(store, state);
 let busy = false;
 
@@ -76,8 +81,10 @@ function markOpen(boxIndex) {
 }
 
 function markBirthdays() {
+  let k = 0;
   boxes.forEach((box, i) => {
     if (state.picks.includes(i)) return;
+    box.style.setProperty('--tag-delay', `${k++ * 60}ms`);
     box.classList.add('is-birthday');
     box.disabled = true;
     box.setAttribute('aria-label', `Gift box ${i + 1}: saved for your birthday`);
@@ -95,7 +102,7 @@ function burstSparkles(box) {
     const dist = 48 + Math.random() * 30;
     s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
     s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-    s.style.animationDelay = `${i * 18}ms`;
+    s.style.animationDelay = `${Math.random() * 40}ms`;
     s.addEventListener('animationend', () => s.remove(), { once: true });
     box.append(s);
   });
@@ -119,7 +126,8 @@ function showSummary({ animate }) {
   );
   gameEls.forEach((el) => { el.hidden = true; });
   summary.hidden = false;
-  if (animate) summary.classList.add('is-entering');
+  page.classList.remove('is-leaving');
+  if (animate) page.classList.add('is-entering');
   summaryTitle.focus({ preventScroll: true });
 }
 
@@ -137,14 +145,45 @@ function onBoxClick(event) {
   markOpen(i);
   burstSparkles(box);
   renderPicksLeft();
-  if (isDone(state)) markBirthdays();
 
   setTimeout(() => showNote(i), reduceMotion.matches ? 150 : OPEN_TO_NOTE_MS);
 }
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Animate the note out (faster than it came in), then close it.
+let closing = false;
+function closeNote(event) {
+  event.preventDefault();
+  if (closing) return;
+  closing = true;
+  note.classList.add('is-closing');
+  const done = () => {
+    note.classList.remove('is-closing');
+    note.close();
+    closing = false;
+  };
+  note.addEventListener('animationend', done, { once: true });
+  setTimeout(() => { if (closing) done(); }, 400); // safety net if animationend never fires
+}
+
+note.querySelector('form').addEventListener('submit', closeNote);
+note.addEventListener('cancel', closeNote);
+
+async function finale() {
+  markBirthdays(); // its own beat, now that nothing covers the boxes
+  await wait(reduceMotion.matches ? 600 : BIRTHDAY_HOLD_MS);
+  page.classList.add('is-leaving');
+  await wait(LEAVE_MS);
+  showSummary({ animate: true });
+}
+
 note.addEventListener('close', () => {
-  busy = false;
-  if (isDone(state)) showSummary({ animate: true });
+  if (isDone(state)) {
+    finale(); // stays busy: the round is over
+  } else {
+    busy = false;
+  }
 });
 
 function makeSnow() {
