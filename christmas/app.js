@@ -1,4 +1,4 @@
-import { newGame, pick, isDone, decodeHint, save, load, STORAGE_KEY, MAX_PICKS } from './game.js';
+import { newGame, pick, isDone, decodeHint, save, load, STORAGE_KEY, MAX_PICKS } from './game.js?v=202612170143';
 
 const HINTS_B64 = [
   'U29tZXRoaW5nIHRoYXQgd2F2ZXMgYXQgeW91IGV2ZXJ5IHRpbWUgaXQgcmFpbnMg8J+Ri/CfjKfvuI8=',
