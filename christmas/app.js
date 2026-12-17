@@ -1,4 +1,4 @@
-import { newGame, pick, isDone, decodeHint, save, load, seededRandom, STORAGE_KEY, MAX_PICKS } from './game.js';
+import { newGame, pick, isDone, decodeHint, save, load, STORAGE_KEY, MAX_PICKS } from './game.js';
 
 const HINTS_B64 = [
   'U29tZXRoaW5nIHRoYXQgd2F2ZXMgYXQgeW91IGV2ZXJ5IHRpbWUgaXQgcmFpbnMg8J+Ri/CfjKfvuI8=',
@@ -7,7 +7,6 @@ const HINTS_B64 = [
   'SXQnbGwgaG9sZCBhbGwgeW91ciBsaXR0bGUgc2VjcmV0cyAoYW5kIHlvdXIgbGlwIGdsb3NzKSB3aGVuIHlvdSB3ZWFyIHlvdXIgcHJldHR5IGRyZXNzIPCfkos=',
 ];
 
-const SHUFFLE_SEED = 2026;  // fixed, so a replay in another browser maps boxes to the same gifts
 const OPEN_TO_NOTE_MS = 480; // let the lid and sparkles land before the note appears
 const BIRTHDAY_HOLD_MS = 1100; // time to see the birthday tags before the summary
 const LEAVE_MS = 180;
@@ -46,7 +45,7 @@ if (new URLSearchParams(location.search).has('reset')) {
   history.replaceState(null, '', location.pathname);
 }
 
-let state = load(store) ?? newGame(seededRandom(SHUFFLE_SEED));
+let state = load(store) ?? newGame(); // fresh random shuffle for each new game
 save(store, state);
 let busy = false;
 
