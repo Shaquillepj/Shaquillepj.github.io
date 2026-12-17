@@ -1,0 +1,457 @@
+:root {
+  --cream: #FFF8F0;
+  --blush: #F8D7DA;
+  --blush-deep: #F2B8C0;
+  --berry: #C8344A;
+  --rose: #E58C9C;
+  --sage: #8DB39A;
+  --gold: #E3B866;
+  --ink: #4A2C2F;
+  --ink-soft: #8A6468;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --body: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Caveat", "Bradley Hand", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--body);
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--blush) 0%, transparent 70%),
+    radial-gradient(80% 50% at 100% 100%, #FBE3E6 0%, transparent 70%),
+    var(--cream);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.intro { text-align: center; }
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); line-height: 1.1; color: var(--berry); }
+
+.subtitle { margin: 8px 0 0; font-size: 1.05rem; color: var(--ink-soft); }
+
+/* ---------- Picks left ---------- */
+
+.picks-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.dots { display: inline-flex; gap: 6px; }
+
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--berry);
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.dot.is-used { opacity: 0.2; transform: scale(0.7); }
+
+/* ---------- Boxes ---------- */
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 600px) {
+  .boxes { grid-template-columns: repeat(4, 1fr); }
+}
+
+.box {
+  --box: var(--berry);
+  --ribbon: #FFF3E6;
+  --bow: var(--gold);
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 2px rgba(74, 44, 47, 0.06), 0 8px 24px rgba(200, 52, 74, 0.08);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 140ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.box[data-i="1"] { --box: var(--rose); --bow: var(--berry); }
+.box[data-i="2"] { --box: var(--sage); --bow: var(--berry); }
+.box[data-i="3"] { --box: var(--gold); --ribbon: var(--berry); --bow: var(--berry); }
+
+.box:active:not(:disabled) { transform: scale(0.97); }
+
+.box:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 3px;
+}
+
+.box:disabled { cursor: default; }
+
+.gift {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 58%;
+  height: 46%;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+
+/* box body */
+.gift .body {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 42%, var(--ribbon) 42% 58%, transparent 58%),
+    var(--box);
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* lid */
+.gift .lid {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: -22%;
+  height: 26%;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 43%, var(--ribbon) 43% 57%, transparent 57%),
+    var(--box);
+  filter: brightness(1.06);
+  transform-origin: 20% 100%;
+  transition: transform 450ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+/* bow: two loops */
+.gift .bow {
+  position: absolute;
+  left: 50%;
+  bottom: 85%;
+  width: 0;
+  height: 0;
+}
+
+.gift .bow::before,
+.gift .bow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 16px;
+  border: 5px solid var(--bow);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.gift .bow::before { right: -2px; transform: rotate(-24deg); }
+.gift .bow::after  { left: -2px;  transform: rotate(24deg); }
+
+/* "pick me" wiggle — mostly still, a little shimmy now and then */
+@media (prefers-reduced-motion: no-preference) {
+  .box:not(.is-open):not(:disabled) .gift {
+    animation: wiggle 4.2s var(--ease-in-out) infinite;
+  }
+  .box[data-i="1"] .gift { animation-delay: 1.3s; }
+  .box[data-i="2"] .gift { animation-delay: 0.55s; }
+  .box[data-i="3"] .gift { animation-delay: 2.1s; }
+}
+
+@keyframes wiggle {
+  0%, 86%, 100% { transform: rotate(0deg); }
+  89% { transform: rotate(-3deg); }
+  92% { transform: rotate(3deg); }
+  95% { transform: rotate(-1.5deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .box:not(:disabled) .gift { transition: translate 200ms var(--ease-out); }
+  .box:not(:disabled):hover .gift { translate: -50% -4px; }
+}
+
+/* opened */
+.box.is-open .lid { transform: translate(-14%, -95%) rotate(-18deg); }
+
+.box.is-open::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 170, 0.9), transparent 70%);
+  opacity: 0;
+  animation: glow 600ms var(--ease-out) 120ms forwards;
+}
+
+@keyframes glow { to { opacity: 1; } }
+
+.box.is-open { background: rgba(255, 255, 255, 0.85); }
+
+.box .pick-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--berry);
+}
+
+/* birthday boxes once the round is over */
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50% 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+.box.is-birthday { opacity: 0.6; }
+.box.is-birthday .tag { opacity: 1; transform: translateY(0); }
+
+/* ---------- Sparkles ---------- */
+
+.sparkle {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: sparkle 650ms var(--ease-out) forwards;
+}
+
+@keyframes sparkle {
+  0%   { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1); }
+}
+
+/* ---------- Hint note (dialog) ---------- */
+
+.note {
+  width: min(88vw, 380px);
+  padding: 28px 24px 22px;
+  border: 0;
+  border-radius: 24px;
+  background: #FFFDF9;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(74, 44, 47, 0.06), 0 24px 60px rgba(74, 44, 47, 0.18);
+}
+
+.note[open] { animation: note-in 320ms var(--ease-out); }
+.note::backdrop { background: rgba(74, 44, 47, 0.28); }
+.note[open]::backdrop { animation: fade-in 250ms var(--ease-out); }
+
+@keyframes note-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+
+.note form { margin: 0; }
+
+.note-eyebrow {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.note-hint {
+  margin: 12px 0 22px;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.note-button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--berry);
+  color: #fff;
+  font: 600 1rem var(--display);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), filter 150ms ease;
+}
+
+.note-button:active { transform: scale(0.97); }
+.note-button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .note-button:hover { filter: brightness(1.08); }
+}
+
+/* ---------- Summary ---------- */
+
+.summary { text-align: center; }
+
+.summary h2 { font-size: 1.5rem; color: var(--ink); }
+.summary h2:focus { outline: none; }
+
+.summary-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.summary-list li {
+  position: relative;
+  padding: 18px 18px 18px 54px;
+  border-radius: 20px;
+  background: #FFFDF9;
+  box-shadow: 0 1px 2px rgba(74, 44, 47, 0.06), 0 8px 24px rgba(200, 52, 74, 0.08);
+  text-align: left;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.summary-list li::before {
+  content: "🎁";
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  font-size: 1.3rem;
+}
+
+.birthday {
+  margin: 18px auto 0;
+  max-width: 36ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.signoff {
+  margin: 14px 0 0;
+  font-family: var(--script);
+  font-size: 1.9rem;
+  color: var(--berry);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .summary.is-entering > * {
+    animation: rise 400ms var(--ease-out) both;
+  }
+  .summary.is-entering > :nth-child(2) { animation-delay: 60ms; }
+  .summary.is-entering > :nth-child(3) { animation-delay: 150ms; }
+  .summary.is-entering > :nth-child(4) { animation-delay: 230ms; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- Snow ---------- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(242, 184, 192, 0.8);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--drift), 110vh, 0); }
+}
+
+/* ---------- Reduced motion: keep fades, drop movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .sparkle { display: none; }
+  .box.is-open .lid { transform: none; opacity: 0; }
+  .note[open] { animation-name: fade-in; }
+  .tag { transform: none; }
+  .box:active:not(:disabled) { transform: none; }
+}
+
+/* Restoring a saved game: no entrance motion */
+.no-motion *, .no-motion *::before, .no-motion *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}

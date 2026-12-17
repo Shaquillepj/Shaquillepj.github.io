@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF8F0">
+  <title>Merry Christmas 🎄</title>
+  <link rel="icon" href="../img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="intro">
+      <h1>Merry Christmas, Nat-Nat ✨</h1>
+      <p class="subtitle" data-game>Pick 2 boxes — choose wisely 💝</p>
+    </header>
+
+    <div class="picks-left" data-game>
+      <span class="picks-label">Picks left</span>
+      <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span></span>
+      <span class="sr-only" aria-live="polite" id="picks-status">2 picks left</span>
+    </div>
+
+    <div class="boxes" data-game>
+      <button class="box" type="button" data-i="0" aria-label="Gift box 1"><span class="gift"></span><span class="tag">🎂 birthday</span></button>
+      <button class="box" type="button" data-i="1" aria-label="Gift box 2"><span class="gift"></span><span class="tag">🎂 birthday</span></button>
+      <button class="box" type="button" data-i="2" aria-label="Gift box 3"><span class="gift"></span><span class="tag">🎂 birthday</span></button>
+      <button class="box" type="button" data-i="3" aria-label="Gift box 4"><span class="gift"></span><span class="tag">🎂 birthday</span></button>
+    </div>
+
+    <section class="summary" hidden aria-labelledby="summary-title">
+      <h2 id="summary-title" tabindex="-1">Your Christmas gifts 🎄</h2>
+      <ol class="summary-list"></ol>
+      <p class="birthday">The remaining 2 you'll receive on your birthday 🎂</p>
+      <p class="signoff">Love, Teddy Bear 🧸</p>
+    </section>
+  </main>
+
+  <dialog class="note" aria-labelledby="note-title">
+    <form method="dialog">
+      <p class="note-eyebrow" id="note-title">Gift 1 of 2</p>
+      <p class="note-hint"></p>
+      <button class="note-button" type="submit" autofocus>Pick another 💕</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
